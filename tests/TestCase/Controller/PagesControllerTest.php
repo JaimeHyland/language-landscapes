@@ -28,6 +28,34 @@ class PagesControllerTest extends TestCase
 {
     use IntegrationTestTrait;
 
+    public function testContactRoutesAreDisabled(): void
+    {
+        Configure::write('debug', false);
+        $this->enableCsrfToken();
+
+        foreach (['/eng/contact', '/deu/contact', '/pages/contact'] as $path) {
+            $this->get($path);
+            $this->assertResponseCode(404);
+            $this->post($path);
+            $this->assertResponseCode(404);
+        }
+    }
+
+    public function testContactDisabledNoticeAndNoPublishedContactDetails(): void
+    {
+        foreach ([
+            'eng' => 'The contact form is disabled.',
+            'deu' => 'Das Kontaktformular ist deaktiviert.',
+        ] as $language => $notice) {
+            $this->get("/$language/impressum");
+            $this->assertResponseOk();
+            $this->assertResponseContains($notice);
+            foreach (['mailto:', 'tel:', 'data-contact-email', 'data-contact-phone', "<a href=\"/$language/contact\""] as $marker) {
+                $this->assertResponseNotContains($marker);
+            }
+        }
+    }
+
     /**
      * testDisplay method
      *

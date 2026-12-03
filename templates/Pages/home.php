@@ -65,10 +65,6 @@ $sidebarServiceLinks = [
                 </div>
             </section>
 
-            <section class="contact-strip" id="contact">
-                <div><h2><?= $isGerman ? 'Lassen Sie uns sprechen.' : 'Let’s talk.' ?></h2><p><?= $isGerman ? 'Erzählen Sie uns, was Sie vorhaben.' : 'Tell us what you are working on.' ?></p></div>
-                <a class="button" href="<?= $this->Url->build(['_name' => 'contact', 'language' => $language]) ?>" data-contact-email="105,110,102,111,64,108,97,110,103,117,97,103,101,45,108,97,110,100,115,99,97,112,101,115,46,99,111,109">Email</a>
-            </section>
                 </div>
             </div>
         </main>

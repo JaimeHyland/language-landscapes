@@ -29,6 +29,5 @@ $coordinates = [
     <?php endforeach; ?>
 </div>
 <h2><?= $isGerman ? 'Kontakt' : 'Contact' ?></h2>
-<p><a href="<?= $this->Url->build(['_name' => 'contact', 'language' => $language]) ?>" data-contact-email="105,110,102,111,64,108,97,110,103,117,97,103,101,45,108,97,110,100,115,99,97,112,101,115,46,99,111,109">Email</a></p>
+<p><?= $isGerman ? 'Das Kontaktformular ist deaktiviert.' : 'The contact form is disabled.' ?></p>
 <address><strong>Language Landscapes</strong><br>Berlin, Germany</address>
-<p class="aside-note"><?= $isGerman ? 'Wir freuen uns auf Ihre Nachricht.' : 'We would be glad to hear from you.' ?></p>

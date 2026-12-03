@@ -21,7 +21,6 @@ use Cake\Core\Configure;
 use Cake\Http\Exception\ForbiddenException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
-use Cake\Mailer\Mailer;
 use Cake\View\Exception\MissingTemplateException;
 
 /**
@@ -74,12 +73,12 @@ class PagesController extends AppController
 
     private const INFORMATION_PAGES = [
         'privacy-policy' => [
-            'eng' => ['title' => 'Privacy policy', 'summary' => 'A deliberately minimal approach to visitor data.', 'body' => '<h3>Anonymous visitor statistics</h3><p>Language Landscapes records only raw anonymous numbers: how many visits each page receives and anonymous jump statistics showing how visitors move from one page to another. These figures are used to understand which pages are useful and how the site is navigated.</p><p>We do not use analytics to identify or profile visitors. We do not intentionally collect IP addresses, names, advertising identifiers, device fingerprints, or browsing histories. We do not use tracking cookies for visitor statistics.</p><h3>Contact form</h3><p>If you use the contact form, we collect the return address and other information you voluntarily provide so that we can respond to your enquiry. We commit to deleting the return address and associated contact-form records from our records within one week of your request to do so, unless a longer retention period is required by law or is necessary to establish, exercise, or defend legal claims. Contact-form information is kept separate from the anonymous visitor statistics.</p><h3>First-visit notice</h3><p>We use a first-party client-side cookie named <code>ll_notice_seen</code> only to remember that the initial informational notice has been dismissed. It does not record consent, identify you, or track your activity, and expires after one year.</p><h3>Questions</h3><p>For questions about this policy, please use the contact page linked in the footer.</p>'],
-            'deu' => ['title' => 'Datenschutzerklärung', 'summary' => 'Ein bewusst minimalistischer Umgang mit Besucherdaten.', 'body' => '<h3>Anonyme Besucherstatistik</h3><p>Language Landscapes erfasst ausschließlich rohe anonyme Zahlen: wie oft jede Seite besucht wird und anonyme Sprungstatistiken darüber, wie Besucher von einer Seite zur nächsten navigieren. Diese Zahlen helfen uns zu verstehen, welche Seiten nützlich sind und wie die Website genutzt wird.</p><p>Wir verwenden diese Statistik nicht zur Identifizierung oder Profilbildung. Wir erfassen nicht absichtlich IP-Adressen, Werbekennungen, Geräte-Fingerabdrücke oder vollständige Browserverläufe. Für die Besucherstatistik verwenden wir keine Tracking-Cookies.</p><h3>Kontaktformular</h3><p>Wenn Sie das Kontaktformular nutzen, erfassen wir die von Ihnen freiwillig angegebene Rücksendeadresse und weitere Angaben, damit wir Ihre Anfrage beantworten können. Wir verpflichten uns, die Rücksendeadresse und zugehörige Kontaktformular-Daten innerhalb einer Woche nach Ihrem Löschungsantrag aus unseren Unterlagen zu löschen, sofern keine längere Aufbewahrung gesetzlich vorgeschrieben oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist. Kontaktformulardaten werden getrennt von der anonymen Besucherstatistik verarbeitet.</p><h3>Hinweis beim ersten Besuch</h3><p>Wir verwenden ein clientseitiges Cookie namens <code>ll_notice_seen</code> ausschließlich, um zu speichern, dass der anfängliche Informationshinweis geschlossen wurde. Es erfasst keine Einwilligung, identifiziert Sie nicht und verfolgt keine Aktivitäten. Es verfällt nach einem Jahr.</p><h3>Fragen</h3><p>Bei Fragen zu dieser Erklärung nutzen Sie bitte die Kontaktseite im Fußbereich.</p>'],
+            'eng' => ['title' => 'Privacy policy', 'summary' => 'A deliberately minimal approach to visitor data.', 'body' => '<h3>Anonymous visitor statistics</h3><p>Language Landscapes records only raw anonymous numbers: how many visits each page receives and anonymous jump statistics showing how visitors move from one page to another. These figures are used to understand which pages are useful and how the site is navigated.</p><p>We do not use analytics to identify or profile visitors. We do not intentionally collect IP addresses, names, advertising identifiers, device fingerprints, or browsing histories. We do not use tracking cookies for visitor statistics.</p><h3>First-visit notice</h3><p>We use a first-party client-side cookie named <code>ll_notice_seen</code> only to remember that the initial informational notice has been dismissed. It does not record consent, identify you, or track your activity, and expires after one year.</p>'],
+            'deu' => ['title' => 'Datenschutzerklärung', 'summary' => 'Ein bewusst minimalistischer Umgang mit Besucherdaten.', 'body' => '<h3>Anonyme Besucherstatistik</h3><p>Language Landscapes erfasst ausschließlich rohe anonyme Zahlen: wie oft jede Seite besucht wird und anonyme Sprungstatistiken darüber, wie Besucher von einer Seite zur nächsten navigieren. Diese Zahlen helfen uns zu verstehen, welche Seiten nützlich sind und wie die Website genutzt wird.</p><p>Wir verwenden diese Statistik nicht zur Identifizierung oder Profilbildung. Wir erfassen nicht absichtlich IP-Adressen, Werbekennungen, Geräte-Fingerabdrücke oder vollständige Browserverläufe. Für die Besucherstatistik verwenden wir keine Tracking-Cookies.</p><h3>Hinweis beim ersten Besuch</h3><p>Wir verwenden ein clientseitiges Cookie namens <code>ll_notice_seen</code> ausschließlich, um zu speichern, dass der anfängliche Informationshinweis geschlossen wurde. Es erfasst keine Einwilligung, identifiziert Sie nicht und verfolgt keine Aktivitäten. Es verfällt nach einem Jahr.</p>'],
         ],
         'impressum' => [
-            'eng' => ['title' => 'Legal notice', 'summary' => 'Legal information and data protection.', 'body' => '<h3>Language Landscapes</h3><p>James Hyland<br>Kuckhoffstr 108D<br>13156 Berlin<br><span data-contact-phone="48,49,55,55,32,50,53,55,48,55,51,52,53"></span></p><p>Email: <span data-contact-email="105,110,102,111,64,108,97,110,103,117,97,103,101,45,108,97,110,100,115,99,97,112,101,115,46,99,111,109"></span></p>'],
-            'deu' => ['title' => 'Impressum', 'summary' => 'Rechtliche Hinweise und Datenschutz.', 'body' => '<h3>Language Landscapes</h3><p>James Hyland<br>Kuckhoffstr 108D<br>13156 Berlin<br><span data-contact-phone="48,49,55,55,32,50,53,55,48,55,51,52,53"></span></p><p>E-Mail: <span data-contact-email="105,110,102,111,64,108,97,110,103,117,97,103,101,45,108,97,110,100,115,99,97,112,101,115,46,99,111,109"></span></p><h3>Datenschutz</h3><p>Persönliche Angaben, die über diese Website übermittelt werden, verwenden wir ausschließlich zur Beantwortung von Anfragen und zur Erbringung gewünschter Leistungen. Bei Fragen zur Verarbeitung oder Löschung Ihrer Daten können Sie uns jederzeit kontaktieren.</p>'],
+            'eng' => ['title' => 'Legal notice', 'summary' => 'Legal information and data protection.', 'body' => '<h3>Language Landscapes</h3><p>James Hyland<br>Kuckhoffstr 108D<br>13156 Berlin</p>'],
+            'deu' => ['title' => 'Impressum', 'summary' => 'Rechtliche Hinweise und Datenschutz.', 'body' => '<h3>Language Landscapes</h3><p>James Hyland<br>Kuckhoffstr 108D<br>13156 Berlin</p>'],
         ],
         'who-we-are' => [
             'eng' => ['title' => 'Who we are', 'summary' => 'A linguist and developer combining linguistic ability, technical knowledge, and a commitment to quality.', 'image' => 'jaime.jpg', 'imageLarge' => 'jaime_hd.jpg', 'body' => '<h3>Jaime Hyland</h3><p>Jaime is a linguist working in English, Spanish, and German, as well as a developer with many years of experience in software and web localization. Based in Berlin, he has worked extensively with European small and medium-sized businesses on translation, localization, and internationalization solutions.</p><h3>Our goal</h3><p>Language Landscapes was created to help European businesses communicate clearly and professionally across languages. We combine technical savvy, linguistic ability, market awareness, and a commitment to quality.</p>'],
@@ -131,54 +130,6 @@ class PagesController extends AppController
 
         $this->set(['language' => $language, 'page' => self::INFORMATION_PAGES[$page][$language], 'pageSlug' => $page]);
         return $this->render('information');
-    }
-
-    public function contact(string $language = 'eng'): ?Response
-    {
-        $language = $this->normaliseLanguage($language);
-        $data = $this->request->getData();
-        $errors = [];
-        $success = null;
-
-        if ($this->request->is('post')) {
-            foreach (['first_name', 'last_name', 'email', 'message'] as $field) {
-                if (trim((string)($data[$field] ?? '')) === '') {
-                    $errors[$field] = $language === 'deu' ? 'Dieses Feld ist erforderlich.' : 'This field is required.';
-                }
-            }
-            if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                $errors['email'] = $language === 'deu' ? 'Bitte geben Sie eine gültige E-Mail-Adresse ein.' : 'Please enter a valid email address.';
-            }
-            if (!$errors) {
-                $message = sprintf(
-                    "First name: %s\nLast name: %s\nEmail: %s\nCompany: %s\nJob title: %s\nPhone: %s\n\nMessage:\n%s",
-                    trim((string)($data['first_name'] ?? '')),
-                    trim((string)($data['last_name'] ?? '')),
-                    trim((string)($data['email'] ?? '')),
-                    trim((string)($data['company'] ?? '')),
-                    trim((string)($data['job_title'] ?? '')),
-                    trim((string)($data['phone'] ?? '')),
-                    trim((string)($data['message'] ?? '')),
-                );
-
-                try {
-                    $mailer = new Mailer('default');
-                    $mailer->setFrom(['info@language-landscapes.com' => 'Language Landscapes'])
-                        ->setTo('info@language-landscapes.com')
-                        ->setReplyTo((string)$data['email'])
-                        ->setSubject('Language Landscapes: contact form enquiry')
-                        ->deliver($message);
-                    $success = $language === 'deu' ? 'Vielen Dank. Ihre Nachricht wurde gesendet.' : 'Thank you. Your message has been sent.';
-                    $data = [];
-                } catch (Throwable $exception) {
-                    Log::error('Contact form email failed: ' . $exception->getMessage());
-                    $errors['form'] = $language === 'deu' ? 'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.' : 'Your message could not be sent. Please try again later.';
-                }
-            }
-        }
-
-        $this->set(compact('language', 'data', 'errors', 'success'));
-        return $this->render('contact');
     }
 
     private function normaliseLanguage(string $language): string

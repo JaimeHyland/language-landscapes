@@ -37,12 +37,13 @@ return [
      */
     'EmailTransport' => [
         'default' => [
-            'host' => 'localhost',
-            'port' => 25,
-            'username' => null,
-            'password' => null,
-            'client' => null,
-            'url' => env('EMAIL_TRANSPORT_DEFAULT_URL', null),
+            'className' => 'Smtp',
+            'host' => 'smtp.strato.de',
+            'port' => 465,
+            'username' => 'replace-with-your-strato-mailbox',
+            'password' => 'replace-with-your-strato-password',
+            'tls' => true,
+            'timeout' => 30,
         ],
     ],
 ];

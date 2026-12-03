@@ -1,5 +1,20 @@
 <<<<<<< HEAD
-# CakePHP Application Skeleton
+# Language Landscapes
+
+## Deployment
+
+Deploy the `v1.0.1` release to a PHP 8.1+ host. Upload the complete project,
+including `vendor/`, and configure the domain document root to `webroot/`.
+
+Before deploying, copy `config/app_local.example.php` to `config/app_local.php`
+on the server only. Replace the salt placeholder and leave `'debug' => false`.
+Do not commit or upload the local development configuration.
+
+The web server must allow URL rewriting and must be able to write to `tmp/` and
+`logs/`.
+
+The contact form is disabled and does not require SMTP. Keep legacy site copies,
+mail handlers and backups outside the public document root.
 
 ![Build Status](https://github.com/cakephp/app/actions/workflows/ci.yml/badge.svg?branch=5.x)
 [![Total Downloads](https://img.shields.io/packagist/dt/cakephp/app.svg?style=flat-square)](https://packagist.org/packages/cakephp/app)

@@ -76,11 +76,6 @@ return function (RouteBuilder $routes): void {
             'language' => 'eng|deu',
             '_name' => 'work-with-us',
         ]);
-        $builder->connect('/{language}/contact', ['controller' => 'Pages', 'action' => 'contact'], [
-            'pass' => ['language'],
-            'language' => 'eng|deu',
-            '_name' => 'contact',
-        ]);
         $builder->connect('/{language}/{slug}', ['controller' => 'Pages', 'action' => 'service'], [
             'pass' => ['language', 'slug'],
             'language' => 'eng|deu',

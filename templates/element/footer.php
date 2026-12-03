@@ -5,4 +5,3 @@
     <a href="<?= $this->Url->build(['_name' => 'privacy-policy', 'language' => $language]) ?>"><?= $isGerman ? 'Datenschutz' : 'Privacy policy' ?></a>
 </footer>
 <?= $this->element('first_visit_notice', ['language' => $language]) ?>
-<?= $this->Html->script('contact') ?>
